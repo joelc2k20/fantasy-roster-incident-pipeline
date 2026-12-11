@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: peppermint
+      POSTGRES_PASSWORD: peppermintpassword
+      POSTGRES_DB: peppermint
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  peppermint:
+    image: pepperlabs/peppermint:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "5003:5003"
+    environment:
+      DB_USERNAME: peppermint
+      DB_PASSWORD: peppermintpassword
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: peppermint
+      SECRET: supersecretlocalkey123
+      API_URL: http://localhost:5003
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
