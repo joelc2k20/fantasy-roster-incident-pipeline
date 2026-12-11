@@ -1,6 +1,6 @@
 # Automated Fantasy Roster Incident & Alert Pipeline
 
-A containerized IT incident management and API monitoring workflow that polls live NFL player injury telemetry and automatically generates prioritized helpdesk tickets when active roster players change status.
+A containerized IT incident management and API monitoring workflow that polls live NFL player injury telemetry and automatically generates prioritized helpdesk tickets when active roster players change injury status.
 
 ## Architecture & Tech Stack
 * **Infrastructure:** Docker & Docker Compose (`Peppermint` open-source helpdesk + `PostgreSQL` database)
@@ -15,9 +15,9 @@ A containerized IT incident management and API monitoring workflow that polls li
 * **Structured Observability (`fantasy_ops.log`):** Logs timestamped `INFO`, `WARNING`, and `ERROR` events for auditing and outage troubleshooting.
 
 ## Troubleshooting & Failure Testing Log
-* **Entity Normalization Mismatch:** Discovered that certain player names differed between ESPN and Sleeper (e.g., *Chigoziem Okonkwo* vs. *Chig Okonkwo*, plus team `DEF` abbreviations). Verified exact schema keys in the cached directory to ensure 100% roster match coverage.
+* **Entity Normalization Mismatch:** Player data was taken from my actual ESPN fantasy team, but Sleeper's data is public and ESPN's is not. I discovered that certain player names differed between ESPN and Sleeper,  (e.g., *Chigoziem Okonkwo* vs. *Chig Okonkwo*, plus team `DEF` abbreviations). Verified exact schema keys in the cached directory to ensure 100% roster match coverage.
 * **Container Outage Simulation:** Stopped the `peppermint` container (`docker compose stop peppermint`) while the monitor ran to verify exception handling (`ConnectionError` logged cleanly to `fantasy_ops.log`) and confirmed data persistence via Docker volumes upon restart.
-* **Stale State Cleanup:** When transitioning from a test roster to a production roster, closed legacy tickets in the database and reset `ticketed_incidents.json` to re-baseline alert tracking.
+* **Stale State Cleanup:** When transitioning from a test roster to my ESPN roster, closed legacy tickets in the database and reset `ticketed_incidents.json` to re-baseline alert tracking.
 
 ## How to Run Locally
 1. Start the ticketing stack: `docker compose up -d`
